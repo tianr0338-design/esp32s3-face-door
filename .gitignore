@@ -1,0 +1,39 @@
+# ===================== ESP-IDF 构建产物 =====================
+# 编译输出目录（含 .obj/.a/.cmake 等 1000+ 文件）
+build/
+# 自动拉取的组件依赖（由 idf_component.yml 重新生成）
+managed_components/
+# 本地第三方组件 esp-dl（预编译库 + TVM 工具链，不改动故不提交）
+components/esp-dl/
+# 组件版本锁定文件（可由 idf-component-manager 重新生成）
+dependencies.lock
+
+# ===================== 本地生成的 sdkconfig =====================
+# sdkconfig 是 `idf.py menuconfig` 在本地产出的，不应提交
+sdkconfig
+# 旧配置备份
+sdkconfig.old
+# 注意：sdkconfig.defaults（有意提交的默认配置）不忽略
+
+# ===================== 编译/运行日志与残留 =====================
+# 编译日志
+build_output.log
+# 根目录零散的编译残留（如 check_main.obj）
+*.obj
+*.o
+*.elf
+*.bin
+*.map
+
+# ===================== WorkBuddy 工具数据 =====================
+# WorkBuddy 工作数据：含对话日志、运行日志、memory 笔记等，全部不进版本库
+.workbuddy/
+
+# ===================== 操作系统/编辑器临时文件 =====================
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# ===================== 本地 IDE 配置（含本地 COM 端口，不提交） =====================
+.vscode/settings.json
